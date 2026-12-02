@@ -1,9 +1,20 @@
 {
   "name": "disk-mac-desktop",
   "productName": "Disk Mac",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "trustedDependencies": [
+    "electron"
+  ],
+  "overrides": {
+    "minimatch@>=9 <11": "^11.0.10",
+    "tar@^7": "^8.1.0"
+  },
   "description": "Disk Mac desktop app, powered by the mac-cleaner-cli scanners and maintenance routines",
   "author": "guhcostan",
   "license": "MIT",
@@ -22,12 +33,12 @@
     "screenshots": "node scripts/screenshots/screenshots.mjs"
   },
   "devDependencies": {
-    "@types/node": "^25.0.3",
-    "electron": "^44.5.1",
-    "electron-builder": "^26.15.3",
+    "@types/node": "^25.9.12",
+    "electron": "^44.12.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "playwright": "1.56.1",
     "typescript": "^6.0.3",
-    "vitest": "^4.0.15"
+    "vitest": "^4.1.12"
   }
 }

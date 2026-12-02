@@ -751,6 +751,7 @@ summary {
 .system-sort:hover { color: var(--text); }
 .system-footnote { color: var(--muted); font-size: 11px; line-height: 1.6; }
 .system-errors { font-size: 11px; overflow-wrap: anywhere; }
+.system-errors[hidden] { display: none; }
 .monitor-popover { display: flex; flex-direction: column; border: 1px solid var(--card-border); border-radius: 14px; }
 .monitor-popover-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; }
 .monitor-popover-header strong { font-size: 14px; }

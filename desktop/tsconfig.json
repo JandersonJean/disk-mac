@@ -17,6 +17,6 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["src/**/*", "../src/**/*"],
+  "include": ["src/**/*", "../src/**/*", "scripts/screenshots/*.ts"],
   "exclude": ["node_modules", "dist", "release", "../src/**/*.test.ts"]
 }

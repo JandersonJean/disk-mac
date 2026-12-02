@@ -6,12 +6,16 @@ on:
     paths:
       - 'desktop/**'
       - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/desktop.yml'
   pull_request:
     branches: [main, master]
     paths:
       - 'desktop/**'
       - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/desktop.yml'
   release:
     types: [published]
@@ -38,6 +42,8 @@ jobs:
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -45,11 +51,11 @@ jobs:
           node-version: 22
 
       - name: Install CLI dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Install desktop dependencies
         working-directory: desktop
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Type check
         working-directory: desktop
@@ -59,6 +65,14 @@ jobs:
         working-directory: desktop
         run: bun run test
 
+      - name: Test macOS integrations
+        working-directory: desktop
+        run: |
+          bun run test:uninstall-asar
+          bun run test:disk-analysis
+          bun run test:backups
+          bun run test:process-control
+
       - name: Build app (.dmg / .zip)
         working-directory: desktop
         run: |
@@ -67,6 +81,8 @@ jobs:
           # the build falls back to ad-hoc signing.
           if [ -z "$CSC_LINK" ]; then unset CSC_LINK CSC_KEY_PASSWORD; fi
           bun run dist
+          cd release
+          shasum -a 256 ./*.dmg ./*.zip > SHA256SUMS
         env:
           # Optional: set these repository secrets to ship a signed and notarized app.
           CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
@@ -85,11 +101,12 @@ jobs:
           path: |
             desktop/release/*.dmg
             desktop/release/*.zip
+            desktop/release/SHA256SUMS
           if-no-files-found: error
 
       - name: Attach to GitHub release
-        if: github.event_name == 'release' || inputs.tag != ''
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
-        run: gh release upload "$TAG" desktop/release/*.dmg desktop/release/*.zip --clobber
+        run: gh release upload "$TAG" desktop/release/*.dmg desktop/release/*.zip desktop/release/SHA256SUMS --clobber

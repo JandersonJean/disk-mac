@@ -1,8 +1,9 @@
 {
   "name": "mac-cleaner-cli",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "macOS CLI tool to free up disk space — removes caches, logs, Homebrew leftovers, Xcode DerivedData, and junk files",
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "bin": {
     "mac-cleaner-cli": "./dist/index.mjs"
   },
@@ -53,26 +54,26 @@
   "homepage": "https://github.com/JandersonJean/disk-mac",
   "devDependencies": {
     "@eslint/js": "10",
-    "@types/bun": "^1.2.7",
-    "@types/node": "^25.0.3",
-    "@vitest/coverage-v8": "^4.0.15",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^25.9.12",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "10",
-    "tsdown": "^0.22.0",
+    "tsdown": "^0.22.14",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.56.1",
-    "vitest": "^4.0.15"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
   },
   "dependencies": {
-    "@inquirer/checkbox": "^5.0.2",
-    "@inquirer/confirm": "^6.0.2",
-    "chalk": "^5.3.0",
+    "@inquirer/checkbox": "^5.3.1",
+    "@inquirer/confirm": "^6.4.1",
+    "chalk": "^5.6.2",
     "commander": "^14.0.3",
-    "ora": "^9.0.0"
+    "ora": "^9.4.1"
   },
   "os": [
     "darwin"
   ],
   "engines": {
-    "node": ">=20.12.0"
+    "node": ">=22.18.0"
   }
 }
