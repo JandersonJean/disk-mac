@@ -15,7 +15,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Fixed
 - Empty monitoring warnings stay hidden in the full monitor and menu bar panel.
-- The disk analysis worker runs from the unpacked application files on current Electron.
 - Uninstaller handles physical ASAR files and reports partial failures.
 - Backup restoration preserves destination conflicts and supports retry.
 

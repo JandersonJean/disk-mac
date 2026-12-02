@@ -192,14 +192,14 @@ npm run test:backups
 | Dependabot | Configuração corrigida para Bun na raiz e em `desktop/` |
 | Auditoria de dependências | `bun audit --json` retornou `{}` na raiz e em `desktop/`, incluindo ferramentas de desenvolvimento |
 
-A validação da versão 1.4.1 usa Node 22, Bun 1.4.4 e Electron 44.12.0. As quatro integrações passaram novamente com o runtime atualizado. A preparação do bundle arm64 passou com assinatura ad-hoc e o worker físico. A validação manual em hardware Intel continua pendente.
+A validação da versão 1.4.1 usa Node 22, Bun 1.4.4 e Electron 44.12.0. As quatro integrações passaram novamente com o runtime atualizado. A preparação do bundle arm64 passou com assinatura ad-hoc. A validação manual em hardware Intel continua pendente.
 
 ### Dependências, automação e documentação
 
 - Node.js mínimo declarado passou para 22.18.0. O CI continua cobrindo Node 22 e 24. Bun está fixado em 1.4.4 nos manifests e workflows.
 - Os lockfiles foram atualizados dentro das versões principais existentes. Vitest passou para 4.1.12 e Electron para 44.12.0.
 - As correções transitivas do desktop usam overrides limitados a `minimatch@>=9 <11` e `tar@^7`. Manter o seletor de versão de minimatch preserva a API das versões antigas usadas pelo ASAR. Alterações nesses overrides exigem repetir as integrações e o empacotamento.
-- O worker de análise usa o arquivo físico correspondente em `app.asar.unpacked/dist/disk-analysis-worker.cjs`. O empacotamento inclui `asarUnpack`, e a fixture reproduz essa estrutura.
+- O worker de análise continua empacotado no ASAR. Uma fixture mínima e a integração completa confirmam sua execução no Electron 44.12.0. A tentativa inicial de override global de minimatch quebrava o empacotamento ASAR; os seletores de versão corrigiram a resolução.
 - A correção de `.system-errors[hidden]` foi incluída na entrega. As capturas confirmam que um aviso vazio permanece oculto.
 - O workflow desktop instala com `--frozen-lockfile`, executa as quatro integrações e gera `SHA256SUMS` junto aos instaladores.
 - A página `docs/index.html` apresenta o Disk Mac em pt-BR, com links para o repositório e releases do fork. O layout foi conferido em tela ampla e em 390 px.

@@ -22,7 +22,6 @@ module.exports = {
   },
   files: ['dist/**/*', 'assets/**/*', 'package.json'],
   asar: true,
-  asarUnpack: ['dist/disk-analysis-worker.cjs'],
   mac: {
     category: 'public.app-category.utilities',
     icon: 'build/icon.png',
