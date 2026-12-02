@@ -6,12 +6,16 @@ on:
     paths:
       - 'desktop/**'
       - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/desktop.yml'
   pull_request:
     branches: [main, master]
     paths:
       - 'desktop/**'
       - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
       - '.github/workflows/desktop.yml'
   release:
     types: [published]
