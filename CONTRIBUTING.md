@@ -1,4 +1,4 @@
-# Contributing to Mac Cleaner CLI
+# Contributing to Disk Mac
 
 Thank you for your interest in contributing! This project is community-driven and every contribution matters — from fixing a typo to adding a new scanner.
 
@@ -28,14 +28,14 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
 ## Development Setup
 
 **Requirements:**
-- [Bun](https://bun.sh) >= 1.0
+- [Bun](https://bun.sh) 1.4.4
 - macOS (the tool is macOS-only)
-- Node.js >= 20.12.0
+- Node.js >= 22.18.0
 
 ```bash
 # Clone your fork
-git clone https://github.com/<your-username>/mac-cleaner-cli.git
-cd mac-cleaner-cli
+git clone https://github.com/<your-username>/disk-mac.git
+cd disk-mac
 
 # Install dependencies
 bun install

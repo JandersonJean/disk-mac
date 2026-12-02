@@ -4,13 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.4.1] - 2026-12-02
 
-### Added
-- **`mac-cleaner-cli app install`** (alias `app update`) installs or updates the menu bar app: it downloads the build for your Mac from the latest GitHub release, verifies its SHA-256 digest and installs it into `/Applications` (or `~/Applications`), with `--no-open` and `--dir`. Because the download doesn't carry the quarantine attribute, the unsigned app opens without the Gatekeeper prompt
-- **`install.sh`** for installing the app without Node.js: `curl -fsSL https://guhcostan.github.io/mac-cleaner-cli/install.sh | bash`
-- CI installs the app with both installers on macOS and checks the bundle, its signature and that it isn't quarantined
-- README screenshots of the menu bar app (light and dark), generated from the real UI with sample data by `bun run screenshots` in `desktop/`
+### Changed
+- Disk Mac desktop identity, Portuguese interface, system monitor, disk analysis, optimization and dedicated backups.
+- Updated both dependency lockfiles, Electron 44.12.0 and the Node.js requirement to 22.18+.
+- Configured Dependabot for Bun in the root and desktop projects.
+- Froze dependency installation in CI and added all four macOS integration fixtures.
+- Updated the project page and screenshot generator to reflect the current desktop.
+
+### Fixed
+- Empty monitoring warnings stay hidden in the full monitor and menu bar panel.
+- The disk analysis worker runs from the unpacked application files on current Electron.
+- Uninstaller handles physical ASAR files and reports partial failures.
+- Backup restoration preserves destination conflicts and supports retry.
+
+### Testing
+- Expanded CLI coverage to 493 tests, including Homebrew removal, backup conflicts and cross-volume failures.
+- Desktop includes 120 unit tests and four macOS integration fixtures.
 
 ## [1.4.0] - 2026-09-30
 

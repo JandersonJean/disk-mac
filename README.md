@@ -56,9 +56,9 @@ As cópias do Disk Mac continuam ocupando espaço e preservam o arquivo existent
 
 ## Começar
 
-Se houver um pacote publicado em [Releases](https://github.com/JandersonJean/disk-mac/releases), baixe o `.dmg` para seu Mac: **arm64** para Apple Silicon ou **x64** para Intel. Abra a imagem e arraste o Disk Mac para **Aplicativos**.
+Baixe em [Releases](https://github.com/JandersonJean/disk-mac/releases) o `.dmg` para seu Mac: **arm64** para Apple Silicon ou **x64** para Intel. Abra a imagem e arraste o Disk Mac para **Aplicativos**.
 
-Para rodar a partir do código no macOS, use **Bun** e **Node.js 22.18+ ou 24.11+**:
+Para rodar a partir do código no macOS, use **Bun 1.4.4** e **Node.js 22.18+ ou 24.11+**:
 
 ```bash
 git clone https://github.com/JandersonJean/disk-mac.git

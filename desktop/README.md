@@ -60,24 +60,15 @@ After packaging, open the `.dmg` from `desktop/release` and copy the app to Appl
 Grant **Full Disk Access** in System Settings → Privacy & Security → Full Disk Access if
 you want the app to scan locations macOS otherwise hides.
 
-### Why no Gatekeeper warning?
-
-The app isn't signed with an Apple Developer ID yet (it is ad-hoc signed). macOS only runs
-the Gatekeeper check on files tagged with the `com.apple.quarantine` attribute, which
-browsers, Mail and AirDrop add to downloads. `curl` and Node's `fetch` don't, so the
-installers above produce an app that opens normally. Nothing is bypassed on your Mac: it is
-the same as building the app yourself.
-
 ### Installing from the .dmg
 
-`Disk-Mac-<version>-arm64.dmg` (Apple Silicon) and `-x64.dmg` (Intel) are available once published on
-[Releases](https://github.com/JandersonJean/disk-mac/releases). Because they are
-downloaded with a browser, macOS says *"Apple could not verify 'Disk Mac' is free of
-malware"* the first time. Either:
+Choose an arm64 (Apple Silicon) or x64 (Intel) package from
+[Releases](https://github.com/JandersonJean/disk-mac/releases), open the disk image and
+drag Disk Mac to Applications.
 
-- open **System Settings → Privacy & Security** and click **Open Anyway** (on older macOS:
-  right click the app → **Open** → **Open**), or
-- run `xattr -dr com.apple.quarantine "/Applications/Disk Mac.app"`.
+Current builds use an ad-hoc signature. macOS may request authorization in
+**System Settings → Privacy & Security** when opening a downloaded app. Developer ID
+signing and notarization remain optional release configuration.
 
 ### Limits of unsigned builds
 
@@ -91,13 +82,13 @@ Signing and notarizing with a Developer ID removes all of the above; see
 
 ## Develop
 
-Requires Bun (or npm) and Node 22+. The app bundles code from the CLI, so install the root
+Requires Bun 1.4.4 and Node 22.18+ or 24.11+. The app bundles code from the CLI, so install the root
 dependencies too.
 
 ```bash
-bun install              # at the repository root
+bun install --frozen-lockfile  # at the repository root
 cd desktop
-bun install
+bun install --frozen-lockfile
 bun run start            # build (with sourcemaps) and launch Electron
 bun run test             # unit tests for the scheduler, settings, store and clean engine
 bun run typecheck
@@ -105,40 +96,20 @@ bun run dist             # package .dmg + .zip for arm64 and x64 into desktop/re
 bun run screenshots      # regenerate ../assets/screenshots from the built renderer with sample data
 ```
 
-`bun run screenshots` renders the real popover UI (from `dist/renderer`, so run
-`bun run build` first) inside a mock macOS desktop (`scripts/screenshots/stage.html`), in
-light and dark mode, with Playwright and Chromium. Set `CHROMIUM_PATH` to use a Chromium you
-already have.
+`bun run screenshots` captures the current desktop renderer with deterministic sample data from
+`scripts/screenshots/demo.ts`. The generator creates the four JPEGs used by the main README
+and the project page. It validates the required screens and the hidden warning before replacing
+the images. Demo IPC operations use sample data and never invoke system cleanup.
 
-State (settings + history) is stored in `~/Library/Application Support/Disk Mac/state.json`.
-On first launch, Disk Mac copies state from `Mac Cleaner Fork Test` or `Mac Cleaner` if it
-finds an older installation and the new data file does not exist.
-
-### Layout
-
-```
-desktop/
-├── src/main/          Electron main process
-│   ├── main.ts        tray icon, popover window, IPC, scheduler timer, notifications
-│   ├── controller.ts  orchestrates scans/cleans, busy guard, state for the UI (Electron-free)
-│   ├── engine.ts      scan + clean on top of the CLI scanners (Electron-free)
-│   ├── schedule.ts    "is the daily run due?" logic (pure)
-│   ├── settings.ts    defaults + validation of settings coming from the UI
-│   └── store.ts       JSON persistence with atomic writes
-├── src/preload/       the only bridge between UI and main process (window.cleaner)
-├── src/renderer/      popover UI (plain TypeScript + CSS, no framework)
-├── src/shared/        types shared by main, preload and renderer
-├── assets/            menu bar template icons
-├── build/             app icon + entitlements for packaging
-└── scripts/           esbuild bundler, icon generator and README screenshots
+```bash
+bun run build
+bunx playwright install chromium
+bun run screenshots
 ```
 
-### Why Electron
-
-The scanners are TypeScript, so Electron lets the app reuse them as-is (no rewrite in
-Swift, no bundled Node runtime to call the CLI through a subprocess), keeps one language in
-the repo, and lets the logic be unit-tested on any OS. The trade-off is a bigger download
-(~100 MB) than a native SwiftUI `MenuBarExtra` app would have.
+The sample API is checked by `bun run typecheck`. Set `CHROMIUM_PATH` to use an existing
+Chromium executable. The generated views cover the full monitor, disk analysis, backups and the
+400 × 690 menu bar panel.
 
 ## Releasing
 
@@ -156,7 +127,7 @@ To ship a signed and notarized app, add these repository secrets:
 | `APPLE_APP_SPECIFIC_PASSWORD` | app-specific password for that Apple ID |
 | `APPLE_TEAM_ID` | your 10-character team ID |
 
-Without them the build is ad-hoc signed (see the note in [Install](#install)).
+Without them the build is ad-hoc signed (see the note in [Install a local build](#install-a-local-build)).
 
 Bump `version` in `desktop/package.json` before a release: it is the version shown in the
 app and in the file names.

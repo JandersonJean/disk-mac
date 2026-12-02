@@ -1,623 +1,149 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal</title>
-  <meta name="description" content="Free up disk space on macOS with one command. A free, open-source CleanMyMac alternative that removes caches, logs, Homebrew leftovers, Xcode DerivedData, and junk files. No subscription, no telemetry.">
-  <link rel="canonical" href="https://guhcostan.github.io/mac-cleaner-cli/">
-  <meta name="theme-color" content="#0b0e14">
-  <link rel="icon" href="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/icon.png">
-
-  <!-- Open Graph / Twitter -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Disk Mac — Limpeza e monitoramento do macOS</title>
+  <meta name="description" content="Monitore o desempenho, descubra o que ocupa espaço e cuide do seu Mac. Disk Mac é um fork reformulado do mac-cleaner-cli, com interface em português.">
+  <link rel="canonical" href="https://JandersonJean.github.io/disk-mac/">
+  <link rel="icon" href="https://raw.githubusercontent.com/JandersonJean/disk-mac/main/desktop/build/icon.png">
+  <meta property="og:title" content="Disk Mac — Limpeza e monitoramento do macOS">
+  <meta property="og:description" content="Um só app para acompanhar o sistema, analisar o disco, limpar e gerenciar backups.">
+  <meta property="og:url" content="https://JandersonJean.github.io/disk-mac/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="mac-cleaner-cli">
-  <meta property="og:title" content="mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal">
-  <meta property="og:description" content="Free up disk space on macOS with a single command. No subscription. No telemetry. No bloatware.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/social-preview.png">
-  <meta property="og:url" content="https://guhcostan.github.io/mac-cleaner-cli/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="mac-cleaner-cli — Free, Open Source Mac Cleaner for the Terminal">
-  <meta name="twitter:description" content="Free up disk space on macOS with a single command. No subscription. No telemetry. No bloatware.">
-
-  <!-- Structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "mac-cleaner-cli",
-        "operatingSystem": "macOS",
-        "applicationCategory": "UtilitiesApplication",
-        "description": "Free, open-source macOS CLI tool that frees up disk space by removing caches, logs, Homebrew leftovers, Xcode DerivedData, orphaned node_modules, and junk files.",
-        "url": "https://guhcostan.github.io/mac-cleaner-cli/",
-        "downloadUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
-        "installUrl": "https://www.npmjs.com/package/mac-cleaner-cli",
-        "license": "https://opensource.org/licenses/MIT",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@type": "Person", "name": "Gustavo Costa", "url": "https://github.com/guhcostan" },
-        "sameAs": [
-          "https://github.com/guhcostan/mac-cleaner-cli",
-          "https://www.npmjs.com/package/mac-cleaner-cli"
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is mac-cleaner-cli safe to use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is deleted without your explicit confirmation, every category has a clear safety rating, and risky categories are hidden unless you opt in. Protected system paths can never be deleted, and you can preview any operation with --dry-run. The code is fully open source under the MIT license, so you can audit exactly what it does." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it really free? What's the catch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "There is no catch. mac-cleaner-cli is MIT-licensed open source software with no subscription, no trial, no telemetry, and no upsells. It exists because paying $40+/year for disk cleanup felt wrong." }
-          },
-          {
-            "@type": "Question",
-            "name": "How is it different from CleanMyMac and similar apps?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It does the core job — reclaiming disk space from caches, logs, and developer junk — without a paid subscription, background daemons, or telemetry. Being a CLI, it is also fully scriptable: you can automate weekly cleanups with cron or CI using non-interactive commands." }
-          },
-          {
-            "@type": "Question",
-            "name": "What kind of files does it clean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "17 categories: user and system caches, logs, temporary files, Trash, browser caches, Homebrew cache, Docker leftovers, Xcode DerivedData and other development caches, orphaned node_modules, stale git worktrees, old downloads, iOS backups, mail attachments, unused language files, large files, duplicates, and orphaned launch agents." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install anything?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No permanent install is required — run 'npx mac-cleaner-cli' with Node.js 20 or newer and it just works. You can also install it globally with 'npm install -g mac-cleaner-cli'." }
-          },
-          {
-            "@type": "Question",
-            "name": "How much disk space can I expect to free?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It depends on how you use your Mac. Developers commonly recover 10–30 GB from Xcode DerivedData, npm/yarn caches, Docker images, and orphaned node_modules alone. Regular users typically free several gigabytes of caches, logs, and forgotten files." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
+  <meta property="og:image" content="https://raw.githubusercontent.com/JandersonJean/disk-mac/main/assets/screenshots/disk-mac-monitor.jpg">
   <style>
-    :root {
-      --bg: #0b0e14;
-      --bg-alt: #10141d;
-      --surface: #151a25;
-      --border: #232a3a;
-      --text: #e6e9f0;
-      --text-dim: #8b93a7;
-      --accent: #34d399;
-      --accent-dark: #10b981;
-      --yellow: #fbbf24;
-      --red: #f87171;
-      --cyan: #67e8f9;
-      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    :root { color-scheme: dark; --bg:#171a1c; --surface:#222629; --text:#f0f2f3; --muted:#acb5bb; --line:#3a4146; --button:#eef1f3; --button-text:#202427; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; text-underline-offset:4px; }
+    a:hover { color:var(--muted); }
+    a:focus-visible { outline:2px solid currentColor; outline-offset:5px; border-radius:4px; }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:80px; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font-size:19px; font-weight:650; text-decoration:none; }
+    .brand img { width:38px; height:38px; }
+    .nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:24px; font-size:14px; }
+    .nav-links a { text-decoration:none; }
+    .hero { padding:84px 0 64px; }
+    .intro { max-width:780px; }
+    h1 { font-size:clamp(38px,5.8vw,68px); line-height:1.07; letter-spacing:-.045em; margin:0 0 24px; font-weight:620; }
+    h2 { font-size:clamp(28px,3.6vw,40px); line-height:1.2; letter-spacing:-.035em; font-weight:600; margin:0 0 18px; }
+    h3 { font-size:20px; line-height:1.4; margin:0 0 10px; font-weight:600; }
+    p { margin:0 0 18px; }
+    .lead { max-width:680px; font-size:20px; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 16px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px; border:1px solid var(--line); border-radius:9px; text-decoration:none; font-weight:550; }
+    .button.primary { background:var(--button); color:var(--button-text); border-color:var(--button); }
+    .button:hover { opacity:.86; }
+    .small, figcaption { font-size:13px; color:var(--muted); }
+    figure { margin:40px 0 0; }
+    .screenshot { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 56px #0003; }
+    figcaption { margin-top:12px; }
+    section { padding:64px 0; border-top:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:34px; }
+    .grid article { padding:26px; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+    article p { color:var(--muted); margin:0; font-size:15px; }
+    .split { display:grid; grid-template-columns:1fr 1.1fr; gap:64px; align-items:center; }
+    .split figure { margin:0; }
+    .menu-panel { width:min(100%,300px); margin:auto; }
+    .copy { max-width:680px; color:var(--muted); }
+    .copy strong { color:var(--text); }
+    code { font-size:.9em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    pre { padding:20px; border:1px solid var(--line); border-radius:10px; background:var(--surface); overflow-x:auto; font-size:14px; line-height:1.8; }
+    details { border-bottom:1px solid var(--line); padding:18px 0; }
+    summary { font-size:18px; cursor:pointer; font-weight:550; }
+    details p { max-width:760px; margin:16px 0 4px; color:var(--muted); }
+    footer { padding:40px 0 56px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+    footer p { max-width:850px; }
+    @media (max-width:760px) {
+      .wrap { width:calc(100% - 32px); }
+      nav { align-items:flex-start; padding:20px 0; gap:18px; flex-direction:column; }
+      .nav-links { gap:18px; }
+      .hero { padding-top:52px; }
+      .lead { font-size:18px; }
+      section { padding:44px 0; }
+      .grid, .split { grid-template-columns:1fr; gap:20px; }
+      .grid article { padding:22px; }
+      .split figure { margin-top:12px; }
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-    /* ---------- Nav ---------- */
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 14, 20, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
-    }
-    .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--text);
-    }
-    .logo img { width: 26px; height: 26px; border-radius: 6px; }
-    .logo:hover { text-decoration: none; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; }
-    .nav-links a { color: var(--text-dim); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .btn-star {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 8px; color: var(--text) !important;
-      font-weight: 600;
-    }
-    .btn-star:hover { border-color: var(--accent); }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 88px 0 64px; text-align: center; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; inset: -40% 20% auto;
-      height: 500px;
-      background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.12), transparent 65%);
-      pointer-events: none;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 58px);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
-    }
-    .hero h1 .accent { color: var(--accent); }
-    .hero .sub {
-      margin: 20px auto 0; max-width: 640px;
-      color: var(--text-dim); font-size: 19px;
-    }
-    .hero .promise {
-      margin-top: 14px; font-size: 15px; color: var(--text-dim);
-      display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
-    }
-    .hero .promise span::before { content: "✓ "; color: var(--accent); font-weight: 700; }
-
-    .install-box {
-      margin: 36px auto 0; max-width: 430px;
-      display: flex; align-items: center; gap: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px 18px;
-      font-family: var(--mono); font-size: 16px;
-    }
-    .install-box .prompt { color: var(--accent); user-select: none; }
-    .install-box code { flex: 1; text-align: left; color: var(--text); }
-    .copy-btn {
-      background: none; border: 1px solid var(--border); border-radius: 7px;
-      color: var(--text-dim); cursor: pointer; padding: 5px 10px; font-size: 12px;
-      font-family: var(--sans); transition: all .15s;
-    }
-    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-    .hero .hint { margin-top: 12px; font-size: 13px; color: var(--text-dim); }
-    .badges { margin-top: 22px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .badges img { height: 20px; opacity: .85; }
-
-    /* ---------- Terminal ---------- */
-    .terminal-wrap { padding: 48px 0 0; }
-    .terminal {
-      max-width: 760px; margin: 0 auto;
-      background: #0d1117; border: 1px solid var(--border); border-radius: 14px;
-      box-shadow: 0 24px 70px rgba(0,0,0,.55);
-      overflow: hidden; text-align: left;
-    }
-    .terminal-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-    }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
-    .terminal-title { margin-left: 10px; font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
-    .terminal-body {
-      padding: 20px 22px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75;
-      overflow-x: auto; white-space: pre;
-    }
-    .t-dim { color: var(--text-dim); }
-    .t-green { color: var(--accent); }
-    .t-yellow { color: var(--yellow); }
-    .t-red { color: var(--red); }
-    .t-cyan { color: var(--cyan); }
-    .t-bold { font-weight: 700; }
-    .t-bar { color: #3b4459; }
-
-    /* ---------- Sections ---------- */
-    section { padding: 84px 0; }
-    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-head { text-align: center; max-width: 620px; margin: 0 auto 52px; }
-    .section-head h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
-    .section-head p { margin-top: 12px; color: var(--text-dim); font-size: 17px; }
-
-    /* Features grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 26px; transition: border-color .2s, transform .2s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card .icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 42px; height: 42px; border-radius: 10px;
-      background: rgba(52, 211, 153, .08); border: 1px solid rgba(52, 211, 153, .18);
-    }
-    .card .icon svg { width: 21px; height: 21px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .card h3 { margin: 14px 0 6px; font-size: 17px; font-weight: 700; }
-    .card p { color: var(--text-dim); font-size: 14.5px; }
-    .card code {
-      font-family: var(--mono); font-size: 12.5px; color: var(--accent);
-      background: rgba(52, 211, 153, .08); padding: 1px 6px; border-radius: 5px;
-    }
-
-    /* Categories */
-    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-    .cat {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 16px; font-size: 14px;
-    }
-    .cat .safety { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .safety.safe { background: var(--accent); }
-    .safety.moderate { background: var(--yellow); }
-    .safety.risky { background: var(--red); }
-    .legend { display: flex; gap: 22px; justify-content: center; margin-top: 26px; font-size: 13.5px; color: var(--text-dim); }
-    .legend span { display: flex; align-items: center; gap: 7px; }
-
-    /* Automation */
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
-    .split h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
-    .split .lead { margin-top: 14px; color: var(--text-dim); font-size: 16.5px; }
-    .split ul { margin-top: 18px; list-style: none; }
-    .split li { padding: 7px 0; color: var(--text-dim); font-size: 15px; }
-    .split li::before { content: "→ "; color: var(--accent); font-family: var(--mono); }
-    .split li code { font-family: var(--mono); color: var(--text); font-size: 13.5px; }
-    .codeblock {
-      background: #0d1117; border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px 22px; font-family: var(--mono); font-size: 13px; line-height: 1.8;
-      overflow-x: auto; white-space: pre;
-    }
-
-    /* Comparison */
-    .compare { max-width: 720px; margin: 0 auto; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .compare table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-    .compare th, .compare td { padding: 14px 20px; text-align: left; }
-    .compare thead { background: var(--surface); }
-    .compare th:nth-child(2) { color: var(--accent); }
-    .compare tbody tr { border-top: 1px solid var(--border); }
-    .compare td:nth-child(2), .compare td:nth-child(3) { text-align: center; }
-    .yes { color: var(--accent); font-weight: 700; }
-    .no { color: var(--red); }
-
-    /* FAQ */
-    .faq { max-width: 720px; margin: 0 auto; }
-    .faq details {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      margin-bottom: 10px; overflow: hidden;
-    }
-    .faq summary {
-      cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15.5px;
-      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; color: var(--text-dim); font-size: 20px; font-weight: 400; flex-shrink: 0; }
-    .faq details[open] summary::after { content: "–"; }
-    .faq details[open] summary { color: var(--accent); }
-    .faq .answer { padding: 0 20px 18px; color: var(--text-dim); font-size: 14.5px; }
-    .faq .answer code {
-      font-family: var(--mono); font-size: 12.5px; color: var(--accent);
-      background: rgba(52, 211, 153, .08); padding: 1px 6px; border-radius: 5px;
-    }
-
-    /* CTA */
-    .cta { text-align: center; }
-    .cta .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-    .btn {
-      display: inline-block; padding: 13px 28px; border-radius: 10px;
-      font-weight: 700; font-size: 15.5px; transition: all .15s;
-    }
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-primary { background: var(--accent-dark); color: #04110b; }
-    .btn-primary:hover { background: var(--accent); }
-    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-    .btn-ghost:hover { border-color: var(--accent); }
-
-    /* Footer */
-    footer { border-top: 1px solid var(--border); padding: 44px 0; }
-    .footer-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--text-dim);
-    }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .footer-links a { color: var(--text-dim); }
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 780px) {
-      .split { grid-template-columns: 1fr; }
-      .terminal-body { font-size: 11.5px; }
-      .nav-links a:not(.btn-star) { display: none; }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media (prefers-color-scheme:light) {
+      :root { color-scheme:light; --bg:#f7f8f8; --surface:#fff; --text:#24292c; --muted:#59636b; --line:#d6dbde; --button:#252b2f; --button-text:#fff; }
     }
   </style>
 </head>
 <body>
-
-<nav>
-  <div class="container nav-inner">
-    <a class="logo" href="#">
-      <img src="https://raw.githubusercontent.com/guhcostan/mac-cleaner-cli/main/assets/icon.png" alt="">
-      mac-cleaner-cli
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#categories">What it cleans</a>
-      <a href="#automation">Automation</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://www.npmjs.com/package/mac-cleaner-cli">npm</a>
-      <a class="btn-star" href="https://github.com/guhcostan/mac-cleaner-cli">★ Star on GitHub</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <h1>Your Mac is full of junk.<br><span class="accent">One command</span> cleans it.</h1>
-    <p class="sub">
-      A free, open-source CLI that frees up gigabytes of disk space — caches, logs,
-      Homebrew leftovers, Xcode DerivedData, orphaned node_modules, and more.
-    </p>
-    <div class="promise">
-      <span>No subscription</span>
-      <span>No telemetry</span>
-      <span>No bloatware</span>
-      <span>MIT licensed</span>
-    </div>
-
-    <div class="install-box">
-      <span class="prompt">$</span>
-      <code id="install-cmd">npx mac-cleaner-cli</code>
-      <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
-    </div>
-    <p class="hint">Requires Node.js ≥ 20 · macOS only · nothing is deleted without your confirmation</p>
-    <div class="badges">
-      <a href="https://www.npmjs.com/package/mac-cleaner-cli"><img src="https://img.shields.io/npm/v/mac-cleaner-cli?style=flat-square&color=2ea043&label=npm" alt="npm version"></a>
-      <a href="https://www.npmjs.com/package/mac-cleaner-cli"><img src="https://img.shields.io/npm/dm/mac-cleaner-cli?style=flat-square&color=2ea043" alt="npm downloads"></a>
-      <a href="https://github.com/guhcostan/mac-cleaner-cli/stargazers"><img src="https://img.shields.io/github/stars/guhcostan/mac-cleaner-cli?style=flat-square&color=2ea043" alt="GitHub stars"></a>
-      <a href="https://github.com/guhcostan/mac-cleaner-cli/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/guhcostan/mac-cleaner-cli/ci.yml?style=flat-square" alt="CI status"></a>
-    </div>
-  </div>
-
-  <div class="container terminal-wrap">
-    <div class="terminal">
-      <div class="terminal-bar">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="terminal-title">mac-cleaner-cli — zsh</span>
+  <header><nav class="wrap" aria-label="Navegação principal">
+    <a class="brand" href="#inicio"><img src="https://raw.githubusercontent.com/JandersonJean/disk-mac/main/desktop/build/icon.png" alt="" width="38" height="38">Disk Mac</a>
+    <div class="nav-links"><a href="#recursos">Recursos</a><a href="#instalar">Instalação</a><a href="#duvidas">Dúvidas</a><a href="https://github.com/JandersonJean/disk-mac">GitHub ↗</a></div>
+  </nav></header>
+  <main id="inicio">
+    <div class="hero wrap">
+      <div class="intro">
+        <h1>Limpeza e monitoramento<br>para o seu Mac.</h1>
+        <p class="lead">Acompanhe o desempenho, descubra o que ocupa espaço e cuide do sistema com uma interface em português.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/JandersonJean/disk-mac/releases">Baixar para macOS</a>
+          <a class="button" href="https://github.com/JandersonJean/disk-mac">Explorar o projeto</a>
+        </div>
+        <p class="small">Código aberto · Licença MIT · Apple Silicon e Intel</p>
       </div>
-      <div class="terminal-body"><span class="t-green">$</span> npx mac-cleaner-cli
-
-<span class="t-cyan t-bold">🧹 Mac Cleaner CLI</span>
-<span class="t-bar">──────────────────────────────────────────────────</span>
-
-<span class="t-cyan">Scanning your Mac for cleanable files...</span>
-
-<span class="t-bold">Found <span class="t-green">18.4 GB</span> that can be cleaned:</span>
-
-<span class="t-cyan">?</span> <span class="t-bold">Select categories to clean</span> <span class="t-dim">(space to toggle, enter to confirm)</span>
-<span class="t-cyan">></span> <span class="t-green">◉</span> Development Cache         <span class="t-dim">14 items</span>    <span class="t-yellow">   8.2 GB</span>  <span class="t-bar">████████████████████</span>
-  <span class="t-green">◉</span> User Cache Files          <span class="t-dim">118 items</span>   <span class="t-yellow">   5.1 GB</span>  <span class="t-bar">████████████▌</span>
-  <span class="t-green">◉</span> Node Modules              <span class="t-dim">7 items</span>     <span class="t-yellow">   2.6 GB</span>  <span class="t-bar">██████▍</span>
-  <span class="t-dim">◯</span> Trash                     <span class="t-dim">45 items</span>    <span class="t-yellow">   1.4 GB</span>  <span class="t-bar">███▍</span>
-  <span class="t-dim">◯</span> Browser Cache             <span class="t-dim">3 items</span>     <span class="t-yellow"> 581.5 MB</span>  <span class="t-bar">█▌</span>
-  <span class="t-dim">◯</span> Homebrew Cache            <span class="t-dim">12 items</span>    <span class="t-yellow"> 402.9 MB</span>  <span class="t-bar">█</span>
-
-<span class="t-green t-bold">✓ Cleaning Complete!</span>
-<span class="t-bar">──────────────────────────────────────────────────</span>
-<span class="t-bold">🎉 Freed <span class="t-green">15.9 GB</span> of disk space!</span></div>
+      <figure>
+        <img class="screenshot" src="https://raw.githubusercontent.com/JandersonJean/disk-mac/main/assets/screenshots/disk-mac-monitor.jpg" alt="Monitor do Disk Mac com gráficos de CPU, GPU, memória e rede e uma tabela de processos" width="1280" height="900" fetchpriority="high">
+        <figcaption>Interface real com dados de demonstração. O uso da GPU depende do contador disponibilizado pelo Mac.</figcaption>
+      </figure>
     </div>
-  </div>
-</header>
-
-<section id="features">
-  <div class="container">
-    <div class="section-head">
-      <h2>Built for developers, safe for everyone</h2>
-      <p>You see everything before it happens, and you choose exactly what gets removed.</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-        <h3>Interactive selection</h3>
-        <p>Scan first, then pick categories — or drill into individual folders and files with the built-in file picker. Nothing is deleted without confirmation.</p>
+    <section id="recursos"><div class="wrap">
+      <h2>As ferramentas do dia a dia,<br>no mesmo lugar.</h2>
+      <div class="grid">
+        <article><h3>Monitor do sistema</h3><p>CPU, memória, rede, disco, swap e bateria. Encontre os processos de maior consumo e revise antes de finalizá-los.</p></article>
+        <article><h3>Limpeza completa</h3><p>Confira a prévia, escolha as categorias e acompanhe o resultado. Configure a limpeza automática para as categorias compatíveis.</p></article>
+        <article><h3>Analisar disco</h3><p>Explore o mapa de espaço, navegue pelas pastas e encontre arquivos grandes. Revise os itens antes de movê-los à Lixeira.</p></article>
+        <article><h3>Otimizar</h3><p>Reúne rotinas para Quick Look, DNS, Spotlight e serviços do macOS, com resultado individual para cada ação.</p></article>
+        <article><h3>Desinstalar apps</h3><p>Remova aplicativos e pacotes Homebrew e confira os dados associados encontrados. Instaladores .pkg podem exigir ferramentas do fornecedor.</p></article>
+        <article><h3>Backups</h3><p>Guarde itens compatíveis antes da limpeza, confira conflitos antes de restaurar e gerencie as cópias vencidas e snapshots locais do Time Machine.</p></article>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Safety levels</h3>
-        <p>Every category is classified <span style="color:var(--accent)">safe</span>, <span style="color:var(--yellow)">moderate</span>, or <span style="color:var(--red)">risky</span>. Risky ones (downloads, iOS backups) are hidden unless you explicitly opt in.</p>
+    </div></section>
+    <section><div class="wrap split">
+      <div><h2>O sistema, a um clique<br>da barra de menus.</h2>
+        <div class="copy"><p>Escolha CPU, memória, download ou upload para acompanhar ao lado do ícone. Um clique abre os indicadores e os processos de maior consumo.</p>
+        <p>Com o monitor visível, o intervalo alvo dos indicadores é de <strong>500 ms</strong>. Os processos atualizam a cada <strong>2 s</strong>. Com os painéis fechados, somente a métrica escolhida é lida, a cada <strong>5 s</strong>.</p>
+        <p>Fechar a janela mantém o Disk Mac em segundo plano. Para encerrar o aplicativo, use o menu do ícone.</p></div>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-        <h3>Automation-ready</h3>
-        <p>Non-interactive <code>scan --json</code> and <code>clean --yes</code> commands make it perfect for cron jobs, scripts, and CI.</p>
+      <figure class="menu-panel"><img class="screenshot" src="https://raw.githubusercontent.com/JandersonJean/disk-mac/main/assets/screenshots/disk-mac-barra-de-menus.jpg" alt="Painel compacto do monitor na barra de menus" width="400" height="690" loading="lazy"></figure>
+    </div></section>
+    <section id="instalar"><div class="wrap">
+      <h2>Comece no seu Mac.</h2>
+      <div class="copy">
+        <p>Em Releases, escolha <strong>arm64</strong> para Apple Silicon ou <strong>x64</strong> para Intel. Abra o arquivo .dmg e arraste o Disk Mac para Aplicativos.</p>
+        <p>Os builds atuais usam assinatura ad-hoc. Uma versão baixada pode exigir autorização em <strong>Ajustes do Sistema → Privacidade e Segurança</strong>. Algumas pastas também exigem Acesso Total ao Disco.</p>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>Dry-run everything</h3>
-        <p>Preview exactly what would be removed with <code>--dry-run</code> before committing to anything.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-        <h3>App uninstaller</h3>
-        <p>Remove applications completely — preferences, caches, launch agents, and support files included. No leftovers.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-        <h3>Maintenance tasks</h3>
-        <p>Flush DNS, free purgeable space, and delete local Time Machine snapshots that can silently eat hundreds of gigabytes.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <h3>Hardened by design</h3>
-        <p>Protected-path guards, TOCTOU re-checks before deletion, symlink-safe removal, and command-injection-proof execution.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <h3>100% open source</h3>
-        <p>MIT licensed, fully tested TypeScript. Read every line of what runs on your machine — or contribute your own scanner.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="categories" class="alt">
-  <div class="container">
-    <div class="section-head">
-      <h2>What it cleans</h2>
-      <p>17 categories of junk, each with a clear safety rating.</p>
-    </div>
-    <div class="cat-grid">
-      <div class="cat"><span class="safety safe"></span>Temporary Files</div>
-      <div class="cat"><span class="safety safe"></span>Trash</div>
-      <div class="cat"><span class="safety safe"></span>Browser Cache</div>
-      <div class="cat"><span class="safety safe"></span>Homebrew Cache</div>
-      <div class="cat"><span class="safety safe"></span>Docker (unused images)</div>
-      <div class="cat"><span class="safety moderate"></span>User Cache Files</div>
-      <div class="cat"><span class="safety moderate"></span>System Log Files</div>
-      <div class="cat"><span class="safety moderate"></span>Development Cache</div>
-      <div class="cat"><span class="safety moderate"></span>Orphaned node_modules</div>
-      <div class="cat"><span class="safety risky"></span>Stale git worktrees</div>
-      <div class="cat"><span class="safety moderate"></span>Orphaned Launch Agents</div>
-      <div class="cat"><span class="safety risky"></span>Old Downloads</div>
-      <div class="cat"><span class="safety risky"></span>iOS Backups</div>
-      <div class="cat"><span class="safety risky"></span>Mail Attachments</div>
-      <div class="cat"><span class="safety risky"></span>Language Files</div>
-      <div class="cat"><span class="safety risky"></span>Large Files (review)</div>
-      <div class="cat"><span class="safety risky"></span>Duplicate Files</div>
-    </div>
-    <div class="legend">
-      <span><span class="safety safe"></span>Safe — selected freely</span>
-      <span><span class="safety moderate"></span>Moderate — apps may rebuild</span>
-      <span><span class="safety risky"></span>Risky — opt-in only</span>
-    </div>
-  </div>
-</section>
-
-<section id="automation">
-  <div class="container split">
-    <div>
-      <h2>Script it. Schedule it.<br>Forget about it.</h2>
-      <p class="lead">
-        Every scan and clean works without a UI, so your Mac can stay clean on autopilot.
-      </p>
-      <ul>
-        <li><code>scan --json</code> — machine-readable output for scripts and integrations</li>
-        <li><code>clean --categories trash,browser-cache --yes</code> — perfect for a weekly cron job</li>
-        <li><code>clean --all --dry-run</code> — see the full report without touching a file</li>
-        <li>Risky categories are always excluded unless you pass <code>--unsafe</code></li>
-      </ul>
-    </div>
-    <div class="codeblock"><span class="t-dim"># See what's reclaimable, as JSON</span>
-<span class="t-green">$</span> mac-cleaner-cli scan --json | jq .totalSize
-<span class="t-yellow">19758418935</span>
-
-<span class="t-dim"># Weekly cleanup, no prompts</span>
-<span class="t-green">$</span> mac-cleaner-cli clean \
-    --categories trash,browser-cache,homebrew \
-    --yes
-
-<span class="t-green">✓ Cleaning Complete</span>
-<span class="t-dim">Freed: <span class="t-green">2.4 GB</span></span></div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="container">
-    <div class="section-head">
-      <h2>A free alternative to paid Mac cleaners</h2>
-      <p>Apps like CleanMyMac charge $40+ per year for what your terminal can do for free.</p>
-    </div>
-    <div class="compare">
-      <table>
-        <thead>
-          <tr><th></th><th>mac-cleaner-cli</th><th>Paid cleaner apps</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Price</td><td class="yes">Free forever</td><td class="no">$40+/year</td></tr>
-          <tr><td>Open source</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Telemetry &amp; upsells</td><td class="yes">None</td><td class="no">Built in</td></tr>
-          <tr><td>Scriptable / automatable</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Runs in your terminal</td><td class="yes">✓</td><td class="no">✗</td></tr>
-          <tr><td>Background daemons</td><td class="yes">None</td><td class="no">Always running</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="container">
-    <div class="section-head">
-      <h2>Frequently asked questions</h2>
-      <p>Everything you might want to know before running it.</p>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Is mac-cleaner-cli safe to use?</summary>
-        <div class="answer">Yes. Nothing is deleted without your explicit confirmation, every category has a clear safety rating, and risky categories are hidden unless you opt in. Protected system paths can never be deleted, and you can preview any operation with <code>--dry-run</code>. The code is fully open source under the MIT license, so you can audit exactly what it does.</div>
+      <div class="actions"><a class="button primary" href="https://github.com/JandersonJean/disk-mac/releases">Ver downloads</a><a class="button" href="https://github.com/JandersonJean/disk-mac/blob/main/desktop/README.md">Documentação do desktop</a></div>
+      <details><summary>Executar a partir do código</summary><p>No macOS, instale Node.js 22.18+ ou 24.11+ e Bun 1.4.4. Em seguida, execute os comandos abaixo.</p>
+        <pre><code>git clone https://github.com/JandersonJean/disk-mac.git
+cd disk-mac
+bun install --frozen-lockfile
+cd desktop
+bun install --frozen-lockfile
+bun run start</code></pre>
       </details>
-      <details>
-        <summary>Is it really free? What's the catch?</summary>
-        <div class="answer">There is no catch. mac-cleaner-cli is MIT-licensed open source software with no subscription, no trial, no telemetry, and no upsells. It exists because paying $40+/year for disk cleanup felt wrong.</div>
-      </details>
-      <details>
-        <summary>How is it different from CleanMyMac and similar apps?</summary>
-        <div class="answer">It does the core job — reclaiming disk space from caches, logs, and developer junk — without a paid subscription, background daemons, or telemetry. Being a CLI, it is also fully scriptable: you can automate weekly cleanups with cron or CI using non-interactive commands.</div>
-      </details>
-      <details>
-        <summary>What kind of files does it clean?</summary>
-        <div class="answer">17 categories: user and system caches, logs, temporary files, Trash, browser caches, Homebrew cache, Docker leftovers, Xcode DerivedData and other development caches, orphaned node_modules, stale git worktrees, old downloads, iOS backups, mail attachments, unused language files, large files, duplicates, and orphaned launch agents.</div>
-      </details>
-      <details>
-        <summary>Do I need to install anything?</summary>
-        <div class="answer">No permanent install is required — run <code>npx mac-cleaner-cli</code> with Node.js 20 or newer and it just works. You can also install it globally with <code>npm install -g mac-cleaner-cli</code>.</div>
-      </details>
-      <details>
-        <summary>How much disk space can I expect to free?</summary>
-        <div class="answer">It depends on how you use your Mac. Developers commonly recover 10–30 GB from Xcode DerivedData, npm/yarn caches, Docker images, and orphaned node_modules alone. Regular users typically free several gigabytes of caches, logs, and forgotten files.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="container">
-    <div class="section-head" style="margin-bottom:0">
-      <h2>Reclaim your disk space now</h2>
-      <p>One command. No install. Gigabytes back in minutes.</p>
-    </div>
-    <div class="install-box">
-      <span class="prompt">$</span>
-      <code>npx mac-cleaner-cli</code>
-      <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
-    </div>
-    <div class="buttons">
-      <a class="btn btn-primary" href="https://github.com/guhcostan/mac-cleaner-cli">View on GitHub</a>
-      <a class="btn btn-ghost" href="https://www.npmjs.com/package/mac-cleaner-cli">View on npm</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container footer-inner">
-    <div>
-      <strong style="color:var(--text)">mac-cleaner-cli</strong> · MIT License · Made by
-      <a href="https://github.com/guhcostan">@guhcostan</a>
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/guhcostan/mac-cleaner-cli">GitHub</a>
-      <a href="https://www.npmjs.com/package/mac-cleaner-cli">npm</a>
-      <a href="https://github.com/guhcostan/mac-cleaner-cli/issues">Issues</a>
-      <a href="https://ko-fi.com/guhcostan">Sponsor on Ko-fi</a>
-      <a href="https://github.com/guhcostan/windows-cleaner-cli">Windows version</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  function copyCmd(btn) {
-    navigator.clipboard.writeText('npx mac-cleaner-cli').then(() => {
-      const prev = btn.textContent;
-      btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = prev; }, 1500);
-    });
-  }
-</script>
-
+    </div></section>
+    <section id="duvidas"><div class="wrap">
+      <h2>Antes de começar.</h2>
+      <details><summary>Qual é a origem do Disk Mac?</summary><p>É um fork do mac-cleaner-cli, de Gustavo Costa. A reformulação trouxe identidade visual própria, interface em português, monitoramento do sistema, análise de disco e gestão de backups. A CLI continua disponível no repositório.</p></details>
+      <details><summary>O backup protege tudo o que a limpeza remove?</summary><p>O backup do Disk Mac guarda somente itens compatíveis e continua ocupando espaço no disco. Confira os resultados de cada operação. Para proteger o Mac inteiro e manter cópias em outro disco, use o Time Machine.</p></details>
+      <details><summary>O tamanho do arquivo é o espaço que vou recuperar?</summary><p>O APFS pode compartilhar blocos entre arquivos. O analisador mostra o espaço medido, que pode ser diferente do espaço recuperado. Mover um item para a Lixeira também mantém o conteúdo no disco.</p></details>
+      <details><summary>Como reportar um problema?</summary><p>Abra uma issue com a versão do Disk Mac, a versão do macOS, o modelo do Mac e os passos para reproduzir o comportamento. Evite incluir caminhos ou dados pessoais nas capturas.</p><p><a href="https://github.com/JandersonJean/disk-mac/issues">Abrir uma issue no GitHub</a></p></details>
+    </div></section>
+  </main>
+  <footer><div class="wrap">
+    <p><strong>Disk Mac</strong> · Projeto de Janderson Jean · Licença MIT</p>
+    <p>Fork reformulado de <a href="https://github.com/guhcostan/mac-cleaner-cli">mac-cleaner-cli, de Gustavo Costa</a>. Os fluxos de otimização e análise se inspiram no <a href="https://github.com/tw93/Mole">Mole</a>, com implementação própria em TypeScript.</p>
+    <a href="https://github.com/JandersonJean/disk-mac">Código-fonte</a> · <a href="https://github.com/JandersonJean/disk-mac/blob/main/SECURITY.md">Segurança</a>
+  </div></footer>
 </body>
 </html>

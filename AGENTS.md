@@ -1,6 +1,6 @@
 # Disk Mac — orientações e status do projeto
 
-Última atualização: **14/11/2026**.
+Última atualização: **02/12/2026**.
 
 Este arquivo registra o estado do Disk Mac, as verificações feitas nesta máquina e a análise de continuidade do projeto. Confira o código e o estado do Git antes de retomar o trabalho. Atualize este documento quando uma entrega mudar o comportamento, a instalação local ou as evidências de validação.
 
@@ -15,26 +15,31 @@ Este arquivo registra o estado do Disk Mac, as verificações feitas nesta máqu
 
 ## Estado da entrega local
 
-| Item | Situação em 14/11/2026 |
+| Item | Situação em 02/12/2026 |
 | --- | --- |
 | Branch de publicação | `main` |
+| Commit publicado e checkout atual | `5fea32f`; checkout local `fork/pt-br-desktop` acompanha `origin/main` |
 | Base do fork | `725f5e7` do projeto original |
-| Versão nos manifests | `1.4.0` na raiz e em `desktop/` |
+| Versão nos manifests | `1.4.1` na raiz e em `desktop/` |
 | Pacote desktop | `disk-mac-desktop` |
 | Bundle identifier | `io.github.guhcostan.diskmac` |
-| Electron usado na compilação local | `44.10.2` |
-| Ambiente validado localmente | Apple Silicon (`arm64`), macOS 27.2 (26B123) |
+| Electron usado na compilação local atual | `44.12.0` |
+| Ambiente validado localmente | Apple Silicon (`arm64`), macOS 27.2.1 (26B131) |
 | App de desenvolvimento instalado | `~/Applications/Disk Mac.app` |
-| Última atualização instalada | Indicadores do monitor com leituras a cada 500 ms |
+| Última atualização instalada | Correção da faixa de aviso vazia no monitor |
 | Assinatura | Ad-hoc, verificada com `codesign --verify --deep --strict` |
 
-O `app.asar` instalado e o gerado em `desktop/release/mac-arm64/Disk Mac.app` foram conferidos e têm o mesmo SHA-256:
+A instalação 1.4.0 anterior tem o SHA-256 abaixo. O bundle 1.4.1 está sendo preparado separadamente.
 
 ```text
-831f899a6828a954f2990fc828ca4e92c5c29314d34d61db906f07ee6be02eec
+dfadf4f24fb058d7c754ede8827d1b22357130dd36e7d689ff542620ed7e392e
 ```
 
-O hash confirma a igualdade entre o build local do monitor de 500 ms e a instalação usada nessa validação. A publicação do código inclui ajustes de documentação, CI e origem dos instaladores. Para instalar a partir do GitHub Releases, é preciso publicar um release com os arquivos correspondentes.
+O hash identifica o app instalado antes desta atualização. A versão 1.4.1 reúne as correções de dependências, CI, monitor e documentação.
+
+A entrega 1.4.1 está em validação para publicação. O Dependabot foi configurado para Bun na raiz e em `desktop/`, e o CI passou a congelar os lockfiles e executar as quatro integrações macOS.
+
+O PR #1 do Dependabot foi fechado sem merge. Na última consulta, o PR #2, que atualiza CodeQL de 4.38.2 para 4.39.5, estava aberto com quatro checks aprovados.
 
 ## Funcionalidades implementadas
 
@@ -68,6 +73,7 @@ O hash confirma a igualdade entre o build local do monitor de 500 ms e a instala
 - **Valor ao lado do gráfico** pode ser escolhido em Ajustes ou no menu de contexto do ícone. O texto mostra CPU, memória, download ou upload e pode ficar oculto.
 - Clique no ícone abre um painel compacto, com indicadores, processos de maior consumo e acesso ao monitor completo. O painel é liberado ao dispensá-lo e recriado no próximo acesso.
 - O contorno de foco indesejado no painel foi ajustado, preservando a indicação de foco para navegação por teclado.
+- O aviso de leitura só ocupa espaço quando há uma mensagem. O painel compacto e o monitor completo foram verificados com leituras simuladas, com e sem aviso.
 
 ### Encerramento de processos
 
@@ -171,15 +177,33 @@ npm run test:disk-analysis
 npm run test:backups
 ```
 
-### Conferido na revisão de 14/11/2026
+### Conferido na revisão de 02/12/2026
 
 | Verificação | Resultado |
 | --- | --- |
 | TypeScript da CLI e do desktop | Passou nos dois projetos |
 | ESLint da raiz (`src` e `desktop/src`) | Passou |
 | Suíte do desktop | **120 de 120** testes em 14 arquivos |
-| Suíte da CLI | **452 de 475** testes passaram. Houve 18 falhas por gravações na pasta pessoal bloqueadas pelo sandbox, 3 por sockets Unix bloqueados e 2 pela falta de Bun no PATH. A execução completa em ambiente isolado segue pendente. |
-| Instalação local | Bundle `arm64` com assinatura ad-hoc válida e `app.asar` igual ao artefato local |
+| Suíte da CLI | **493 de 493** testes em 46 arquivos, em cópia temporária com perfil descartável, Node 22 e dependências do lockfile |
+| Cobertura da CLI | Linhas **92,86%**, funções **92,04%**, instruções **92,13%**, ramificações **85,80%**; todos os mínimos passaram |
+| Build | CLI e desktop passaram; testes e build do desktop também passaram com as dependências exatas do lockfile |
+| Integrações locais | As quatro fixtures passaram: desinstalação ASAR, análise de disco, backup/restauração e controle de processos temporários |
+| Instalação local anterior | Versão 1.4.0, bundle `arm64` com assinatura ad-hoc válida |
+| Dependabot | Configuração corrigida para Bun na raiz e em `desktop/` |
+| Auditoria de dependências | `bun audit --json` retornou `{}` na raiz e em `desktop/`, incluindo ferramentas de desenvolvimento |
+
+A validação da versão 1.4.1 usa Node 22, Bun 1.4.4 e Electron 44.12.0. As quatro integrações passaram novamente com o runtime atualizado. A preparação do bundle arm64 passou com assinatura ad-hoc e o worker físico. A validação manual em hardware Intel continua pendente.
+
+### Dependências, automação e documentação
+
+- Node.js mínimo declarado passou para 22.18.0. O CI continua cobrindo Node 22 e 24. Bun está fixado em 1.4.4 nos manifests e workflows.
+- Os lockfiles foram atualizados dentro das versões principais existentes. Vitest passou para 4.1.12 e Electron para 44.12.0.
+- As correções transitivas do desktop usam overrides limitados a `minimatch@>=9 <11` e `tar@^7`. Manter o seletor de versão de minimatch preserva a API das versões antigas usadas pelo ASAR. Alterações nesses overrides exigem repetir as integrações e o empacotamento.
+- O worker de análise usa o arquivo físico correspondente em `app.asar.unpacked/dist/disk-analysis-worker.cjs`. O empacotamento inclui `asarUnpack`, e a fixture reproduz essa estrutura.
+- A correção de `.system-errors[hidden]` foi incluída na entrega. As capturas confirmam que um aviso vazio permanece oculto.
+- O workflow desktop instala com `--frozen-lockfile`, executa as quatro integrações e gera `SHA256SUMS` junto aos instaladores.
+- A página `docs/index.html` apresenta o Disk Mac em pt-BR, com links para o repositório e releases do fork. O layout foi conferido em tela ampla e em 390 px.
+- O gerador de capturas usa `scripts/screenshots/demo.ts`, checado pelo TypeScript. Gera os quatro JPEGs usados pelo README a partir do renderer atual com dados fictícios, verificando as telas e os erros de execução antes de substituir as imagens.
 
 ### Evidências das entregas anteriores
 
@@ -235,11 +259,12 @@ O Disk Mac já reúne os fluxos principais de manutenção e monitoramento em um
 
 | Prioridade | Evidência no estado atual | Próximo passo proposto |
 | --- | --- | --- |
-| 1. Isolar a suíte da CLI | Testes de backup usam `os.homedir()` e chamam a rotina de retenção. Outros dependem de Bun e sockets Unix. | Usar diretórios temporários também nos testes que hoje acessam a pasta pessoal. Rodar a suíte completa com Bun e sockets disponíveis, em perfil isolado. |
-| 2. Tornar a entrega reproduzível | O bundle instalado passou na verificação local. A primeira publicação traz o código, os scripts e os recursos ao mesmo repositório. | Confirmar o build e as fixtures a partir de um checkout limpo da branch principal. Acompanhar o resultado dos testes, das fixtures e do empacotamento no CI. |
+| 1. Acompanhar dependências | Lockfiles atualizados, auditorias sem avisos e Dependabot configurado para Bun nos dois projetos. | Acompanhar os próximos PRs automáticos e repetir as verificações ao alterar dependências. |
+| 2. Consolidar a entrega | Os 613 testes e quatro fixtures passaram com as dependências atualizadas. CI congelado, integrações e correção visual incluídos na entrega 1.4.1. | Acompanhar o CI remoto e publicar os pacotes validados com suas somas SHA-256. |
 | 3. Reforçar a revisão da desinstalação | A tela exibe caminhos relacionados, mas o processo principal redescobre a lista e remove o conjunto encontrado no momento da execução. | Permitir selecionar os dados associados e vincular a confirmação aos caminhos revisados. Se o conjunto mudar, apresentar a diferença para nova revisão. Investigar inventário de recibos `.pkg` como etapa separada. |
 | 4. Medir o monitor sob carga | Os 502 ms vieram de dez amostras neste Mac. Cada ciclo rápido ainda executa `vm_stat`, `netstat` e `ioreg`, e envia histórico e inventário em cada atualização. | Medir latência, CPU e memória em sessões mais longas, com as duas janelas, operações de disco e retomada após suspensão. Se o custo aparecer nas medições, enviar o inventário só quando ele mudar e avaliar cadências próprias para sondagens mais caras. |
 | 5. Validar a distribuição | O empacotamento tem alvos `arm64` e `x64`, e a entrega verificada é ad-hoc em Apple Silicon. | Testar instalação, atualização e abertura em versões de macOS e arquiteturas que o projeto pretende atender. Para uma entrega pública assinada, validar Developer ID e notarização no CI. |
+| 6. Manter documentação e capturas | Página, instruções de desenvolvimento e gerador de screenshots atualizados para a interface do Disk Mac. | Regerar as imagens ao alterar a interface e revisar os links de instalação após cada release. |
 
 Enquanto a entrega é validada, mantenha visíveis a origem e os limites de cada leitura. A GPU depende do driver. A memória residente por processo e os blocos medidos em APFS respondem a perguntas diferentes de uso exclusivo de memória ou de espaço recuperável. Novas métricas e formas de desinstalação merecem uma fonte identificável e fixtures que cubram disponibilidade, dados parciais e falhas.
 
