@@ -18,7 +18,7 @@ Este arquivo registra o estado do Disk Mac, as verificações feitas nesta máqu
 | Item | Situação em 02/12/2026 |
 | --- | --- |
 | Branch de publicação | `main` |
-| Commit publicado e checkout atual | `5fea32f`; checkout local `fork/pt-br-desktop` acompanha `origin/main` |
+| Código da release | `ee0f62e`, tag `v1.4.1`; checkout local `fork/pt-br-desktop` acompanha `origin/main` |
 | Base do fork | `725f5e7` do projeto original |
 | Versão nos manifests | `1.4.1` na raiz e em `desktop/` |
 | Pacote desktop | `disk-mac-desktop` |
@@ -29,7 +29,7 @@ Este arquivo registra o estado do Disk Mac, as verificações feitas nesta máqu
 | Última atualização instalada | Correção da faixa de aviso vazia no monitor |
 | Assinatura | Ad-hoc, verificada com `codesign --verify --deep --strict` |
 
-A instalação 1.4.0 anterior tem o SHA-256 abaixo. O bundle 1.4.1 está sendo preparado separadamente.
+A instalação local 1.4.0 tem o SHA-256 abaixo. Os pacotes 1.4.1 foram preparados e publicados separadamente.
 
 ```text
 dfadf4f24fb058d7c754ede8827d1b22357130dd36e7d689ff542620ed7e392e
@@ -37,7 +37,7 @@ dfadf4f24fb058d7c754ede8827d1b22357130dd36e7d689ff542620ed7e392e
 
 O hash identifica o app instalado antes desta atualização. A versão 1.4.1 reúne as correções de dependências, CI, monitor e documentação.
 
-A entrega 1.4.1 está em validação para publicação. O Dependabot foi configurado para Bun na raiz e em `desktop/`, e o CI passou a congelar os lockfiles e executar as quatro integrações macOS.
+A [release 1.4.1](https://github.com/JandersonJean/disk-mac/releases/tag/v1.4.1) foi publicada com DMG e ZIP para arm64 e x64 e `SHA256SUMS`. Assinaturas e arquiteturas dos bundles, checksums dos DMGs e integridade dos ZIPs foram conferidos. Os SHA-256 dos arquivos enviados coincidiram com os digests informados pelo GitHub. Os pacotes são ad-hoc; Developer ID e notarização continuam pendentes.
 
 O PR #1 do Dependabot foi fechado sem merge. Na última consulta, o PR #2, que atualiza CodeQL de 4.38.2 para 4.39.5, estava aberto com quatro checks aprovados.
 
@@ -186,13 +186,15 @@ npm run test:backups
 | Suíte do desktop | **120 de 120** testes em 14 arquivos |
 | Suíte da CLI | **493 de 493** testes em 46 arquivos, em cópia temporária com perfil descartável, Node 22 e dependências do lockfile |
 | Cobertura da CLI | Linhas **92,86%**, funções **92,04%**, instruções **92,13%**, ramificações **85,80%**; todos os mínimos passaram |
-| Build | CLI e desktop passaram; testes e build do desktop também passaram com as dependências exatas do lockfile |
+| Build | CLI e desktop passaram. O workflow remoto desktop concluiu testes, integrações e empacotamento do código da release |
 | Integrações locais | As quatro fixtures passaram: desinstalação ASAR, análise de disco, backup/restauração e controle de processos temporários |
 | Instalação local anterior | Versão 1.4.0, bundle `arm64` com assinatura ad-hoc válida |
 | Dependabot | Configuração corrigida para Bun na raiz e em `desktop/` |
 | Auditoria de dependências | `bun audit --json` retornou `{}` na raiz e em `desktop/`, incluindo ferramentas de desenvolvimento |
+| CI remoto | Node 22 e 24 passaram no evento da release; CodeQL passou no commit publicado |
+| Instalação dos downloads | O CI baixou e instalou a release por CLI e por `docs/install.sh` em pastas temporárias e validou os dois bundles |
 
-A validação da versão 1.4.1 usa Node 22, Bun 1.4.4 e Electron 44.12.0. As quatro integrações passaram novamente com o runtime atualizado. A preparação do bundle arm64 passou com assinatura ad-hoc. A validação manual em hardware Intel continua pendente.
+A validação local da versão 1.4.1 usou Node 22 e 24, Bun 1.4.4 e Electron 44.12.0. As quatro integrações passaram novamente com o runtime atualizado. Os pacotes arm64 e x64 passaram com assinatura ad-hoc. A validação manual em hardware Intel continua pendente. O [CI da release](https://github.com/JandersonJean/disk-mac/actions/runs/46990554289) passou nos dois Nodes e nos instaladores. O [workflow desktop do commit](https://github.com/JandersonJean/disk-mac/actions/runs/46989709095) também passou. A execução desktop adicional acionada pela publicação ainda aguardava capacidade de runner na última consulta.
 
 ### Dependências, automação e documentação
 
@@ -260,7 +262,7 @@ O Disk Mac já reúne os fluxos principais de manutenção e monitoramento em um
 | Prioridade | Evidência no estado atual | Próximo passo proposto |
 | --- | --- | --- |
 | 1. Acompanhar dependências | Lockfiles atualizados, auditorias sem avisos e Dependabot configurado para Bun nos dois projetos. | Acompanhar os próximos PRs automáticos e repetir as verificações ao alterar dependências. |
-| 2. Consolidar a entrega | Os 613 testes e quatro fixtures passaram com as dependências atualizadas. CI congelado, integrações e correção visual incluídos na entrega 1.4.1. | Acompanhar o CI remoto e publicar os pacotes validados com suas somas SHA-256. |
+| 2. Manter a entrega validada | Release 1.4.1 publicada, 613 testes e quatro fixtures passaram, com CI congelado e validação dos instaladores baixados. | Acompanhar a execução adicional da publicação e repetir as verificações nas próximas releases. |
 | 3. Reforçar a revisão da desinstalação | A tela exibe caminhos relacionados, mas o processo principal redescobre a lista e remove o conjunto encontrado no momento da execução. | Permitir selecionar os dados associados e vincular a confirmação aos caminhos revisados. Se o conjunto mudar, apresentar a diferença para nova revisão. Investigar inventário de recibos `.pkg` como etapa separada. |
 | 4. Medir o monitor sob carga | Os 502 ms vieram de dez amostras neste Mac. Cada ciclo rápido ainda executa `vm_stat`, `netstat` e `ioreg`, e envia histórico e inventário em cada atualização. | Medir latência, CPU e memória em sessões mais longas, com as duas janelas, operações de disco e retomada após suspensão. Se o custo aparecer nas medições, enviar o inventário só quando ele mudar e avaliar cadências próprias para sondagens mais caras. |
 | 5. Validar a distribuição | O empacotamento tem alvos `arm64` e `x64`, e a entrega verificada é ad-hoc em Apple Silicon. | Testar instalação, atualização e abertura em versões de macOS e arquiteturas que o projeto pretende atender. Para uma entrega pública assinada, validar Developer ID e notarização no CI. |
