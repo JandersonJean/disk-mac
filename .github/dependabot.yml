@@ -1,18 +1,12 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
     ignore:
-      # commander >=15 requires Node >=22.12.0; revisit when engines.node is raised
-      - dependency-name: "commander"
-        update-types: ["version-update:semver-major"]
-      # chalk >=6 requires Node >=22; same reason as commander
-      - dependency-name: "chalk"
-        update-types: ["version-update:semver-major"]
-      # typescript-eslint 8 supports TypeScript <6.1; revisit when it supports TS 7
+      # Review TypeScript major upgrades together with typescript-eslint.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
     groups:
@@ -25,6 +19,20 @@ updates:
           - "vitest*"
           - "@vitest/*"
           - "tsdown"
+
+  - package-ecosystem: "bun"
+    directory: "/desktop"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    ignore:
+      - dependency-name: "electron"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      dev-dependencies:
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

@@ -62,7 +62,11 @@ export async function trashAnalyzedItems(report: DiskAnalysisReport, input: unkn
 export class DiskExplorer {
   private cancelActive: (() => void) | null = null;
   report: DiskAnalysisReport | null = null;
-  constructor(private readonly workerPath: string) {}
+  private readonly workerPath: string;
+  constructor(workerPath: string) {
+    // Worker threads need a physical script path on current Electron releases.
+    this.workerPath = workerPath.replace(/\.asar([/\\])/, '.asar.unpacked$1');
+  }
   cancel(): void { this.cancelActive?.(); }
   scan(path: string, onProgress: (progress: DiskAnalysisProgress) => void): Promise<DiskAnalysisReport | null> {
     if (this.cancelActive) throw new Error('Já existe uma análise de disco em andamento.');
