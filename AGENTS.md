@@ -39,7 +39,7 @@ O hash identifica o app instalado antes desta atualização. A versão 1.4.1 re�
 
 A [release 1.4.1](https://github.com/JandersonJean/disk-mac/releases/tag/v1.4.1) foi publicada com DMG e ZIP para arm64 e x64 e `SHA256SUMS`. Assinaturas e arquiteturas dos bundles, checksums dos DMGs e integridade dos ZIPs foram conferidos. Os SHA-256 dos arquivos enviados coincidiram com os digests informados pelo GitHub. Os pacotes são ad-hoc; Developer ID e notarização continuam pendentes.
 
-O PR #1 do Dependabot foi fechado sem merge. Na última consulta, o PR #2, que atualiza CodeQL de 4.38.2 para 4.39.5, estava aberto com quatro checks aprovados.
+O PR #1 do Dependabot foi fechado sem merge. O [PR #2](https://github.com/JandersonJean/disk-mac/pull/2) foi integrado por squash em 02/12/2026, atualizando CodeQL para 4.39.5. Sua branch remota foi excluída, restando apenas `main` na conferência. Antes do merge, CodeQL e Node 24 passaram com a base atualizada. O check adicional de Node 22 aguardava runner; o código da CLI era o mesmo aprovado em Node 22 no CI da release 1.4.1.
 
 ## Funcionalidades implementadas
 
