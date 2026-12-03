@@ -55,13 +55,13 @@
   "devDependencies": {
     "@eslint/js": "10",
     "@types/bun": "^1.4.5",
-    "@types/node": "^25.9.12",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "10",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.7",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@inquirer/checkbox": "^5.3.1",
